@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  siparis:
+    build: .
+    command: python siparis.py
+    ports:
+      - "5000:5000"
+
+  stok:
+    build: .
+    command: python stok.py
+    ports:
+      - "5001:5001"
+
+  odeme:
+    build: .
+    command: python odeme.py
+    ports:
+      - "5002:5002"
