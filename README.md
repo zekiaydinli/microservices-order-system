@@ -4,7 +4,7 @@ An academic prototype of an order management workflow built from three Flask mic
 
 This project was developed collaboratively by a team of three Computer Engineering students at Konya Food and Agriculture University as part of a Software Architecture course (2025–2026). Although the repository is hosted under a personal GitHub account, it represents team work. It is a teaching-oriented prototype, not a production system.
 
-> **Naming note.** The Python files and Compose services were originally named in Turkish (`siparis`, `stok`, `odeme`) and were renamed to `order`, `inventory` and `payment`. The HTTP routes, JSON field names, variable names and user-interface text still use the original Turkish identifiers. The accompanying PDF and PowerPoint documents also still use the original file names.
+> **Naming note.** The repository was previously named `microservices-project` (and originally `mikroservis-proje`); GitHub redirects the old URLs. The Python files and Compose services were originally named in Turkish (`siparis`, `stok`, `odeme`) and were renamed to `order`, `inventory` and `payment`. The HTTP routes, JSON field names, variable names and user-interface text still use the original Turkish identifiers. The accompanying PDF and PowerPoint documents also still use the original file names.
 
 ## Table of Contents
 
@@ -278,7 +278,7 @@ It is best understood as a demonstration of automated, rule-based code review ra
 ## Project Structure
 
 ```text
-microservices-project/
+microservices-order-system/
 ├── order.py                          # Order Service: web UI and workflow orchestration (port 5000)
 ├── inventory.py                      # Inventory Service: in-memory stock counter (port 5001)
 ├── payment.py                        # Payment Service: simulated payment with failure switch (port 5002)
@@ -304,8 +304,8 @@ microservices-project/
 ### Start the system
 
 ```bash
-git clone https://github.com/zekiaydinli/microservices-project.git
-cd microservices-project
+git clone https://github.com/zekiaydinli/microservices-order-system.git
+cd microservices-order-system
 docker compose up --build
 ```
 
