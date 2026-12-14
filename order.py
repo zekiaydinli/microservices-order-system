@@ -82,10 +82,10 @@ def ana_sayfa():
 @app.route('/siparis-ver/<urun_id>')
 def siparis_ver(urun_id):
     try:
-        stok_cevap = requests.get(f'http://stok:5001/stok-kontrol/{urun_id}').json()
+        stok_cevap = requests.get(f'http://inventory:5001/stok-kontrol/{urun_id}').json()
         
         if stok_cevap['durum'] == 'basarili':
-            odeme_cevap = requests.get('http://odeme:5002/odeme-yap').json()
+            odeme_cevap = requests.get('http://payment:5002/odeme-yap').json()
             if odeme_cevap['durum'] == 'basarili':
                 return jsonify({"sonuc": "HARIKA! Siparis Tamamlandi", "detay": stok_cevap['mesaj']})
             else:

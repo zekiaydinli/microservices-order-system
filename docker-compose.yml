@@ -1,20 +1,20 @@
 version: '3.8'
 
 services:
-  siparis:
+  order:
     build: .
-    command: python siparis.py
+    command: python order.py
     ports:
       - "5000:5000"
 
-  stok:
+  inventory:
     build: .
-    command: python stok.py
+    command: python inventory.py
     ports:
       - "5001:5001"
 
-  odeme:
+  payment:
     build: .
-    command: python odeme.py
+    command: python payment.py
     ports:
       - "5002:5002"

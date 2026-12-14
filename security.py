@@ -5,7 +5,7 @@ print("🛡️ Security Monkey Uykudan Uyandi ve Taramaya Basliyor...\n")
 time.sleep(1)
 
 # Tarayacağımız servis dosyaları
-dosyalar = ["siparis.py", "stok.py", "odeme.py"]
+dosyalar = ["order.py", "inventory.py", "payment.py"]
 
 for dosya in dosyalar:
     try:
