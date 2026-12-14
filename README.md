@@ -209,44 +209,6 @@ What the available material establishes about the repository owner is limited to
 
 Neither the source code, the documents nor the presentation assign individual tasks, such as a specific service or tool, to any team member. Individual responsibilities beyond the points above therefore cannot be verified, and this README does not attribute specific components to any person.
 
-## Chaos Engineering and failure simulation
-
-`chaos.py` is a long-running script that triggers the payment failure mode at random. Details are in [Chaos Engineering](#chaos-engineering).
-
-### Basic automated security analysis
-
-`security.py` is a static scanner for two patterns in the service source files. Details are in [Security Analysis](#security-analysis).
-
-### Frontend implementation
-
-The user interface is a single HTML page embedded as a string in `order.py` and returned by `GET /`. It contains inline CSS and JavaScript and needs no build step:
-
-- a card with a heading, a short description and a "buy" button (`Sepete Ekle ve Satın Al`);
-- when pressed, the button is disabled to prevent repeated clicks, and two progress messages ("1/3: order received, asking the Inventory Service" and "2/3: stock reserved, connecting to the Payment Service") are shown, each after a fixed 1.5-second delay;
-- after the second delay, the page calls `fetch('/siparis-ver/1')` and reads the JSON result. The first two progress messages are timed animations for demonstration purposes; they do not reflect the actual progress of the backend calls;
-- a result containing `HARIKA` is shown with a green background; every other result is shown with a red background and the `detay` text;
-- the button is re-enabled with the label "Tekrar Satın Al" (buy again).
-
-The product ID is hard-coded to `1`. The page text is in Turkish.
-
-## Development Team and Personal Contributions
-
-This was a **collaborative academic project developed by a team of three students** in the Computer Engineering programme at Konya Food and Agriculture University. The title slide of the classroom presentation (`microservices-presentation .pptx`) lists the project team as:
-
-- Emre Keser
-- Zeki Zafer Aydinli
-- Gökmen Can Izgar
-
-**Zeki Zafer Aydinli** is a member of the development team and the owner of this GitHub repository.
-
-What the repository does and does not show about individual contributions:
-
-- The Git history contains a single commit, "Add files via upload" (19 May 2026), which uploaded the complete project from the repository owner's account. It records who published the project, not who wrote which part, and it contains no per-author history.
-- The metadata of the three Word-exported documents (`project-paper.pdf`, `Installation.pdf`, `Classroom Presentation.pdf`) lists "zeki aydinli" as the author.
-- Neither the source code, the documents nor the presentation assign individual tasks, such as "Zeki implemented the payment service", to any team member.
-
-Individual responsibilities therefore cannot be verified from the available material, and this README does not attribute specific components to individual team members. The implementation described in this document is the result of collaborative team work.
-
 ## Chaos Engineering
 
 Chaos Engineering means deliberately introducing controlled faults into a system to check whether it behaves acceptably under failure. In this project the principle is applied at laboratory scale to the payment path.
