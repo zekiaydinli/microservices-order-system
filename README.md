@@ -2,7 +2,7 @@
 
 An academic prototype of an order management workflow built from three Flask microservices, orchestrated with Docker Compose, and extended with a chaos-engineering fault injector and a basic static security scanner.
 
-The project was developed by a team of three Computer Engineering students at Konya Food and Agriculture University as part of a Software Architecture course (2025–2026). It is a teaching-oriented prototype, not a production system.
+This project was developed collaboratively by a team of three Computer Engineering students at Konya Food and Agriculture University as part of a Software Architecture course (2025–2026). Although the repository is hosted under a personal GitHub account, it represents team work. It is a teaching-oriented prototype, not a production system.
 
 > **Naming note.** The Python files and Compose services were originally named in Turkish (`siparis`, `stok`, `odeme`) and were renamed to `order`, `inventory` and `payment`. The HTTP routes, JSON field names, variable names and user-interface text still use the original Turkish identifiers. The accompanying PDF and PowerPoint documents also still use the original file names.
 
@@ -166,6 +166,50 @@ The Dockerfile has no `CMD`; the command of each service is supplied by Compose.
 - `security.py` catches `FileNotFoundError` and reports a missing file instead of aborting.
 
 ### Chaos Engineering and failure simulation
+
+`chaos.py` is a long-running script that triggers the payment failure mode at random. Details are in [Chaos Engineering](#chaos-engineering).
+
+### Basic automated security analysis
+
+`security.py` is a static scanner for two patterns in the service source files. Details are in [Security Analysis](#security-analysis).
+
+### Frontend implementation
+
+The user interface is a single HTML page embedded as a string in `order.py` and returned by `GET /`. It contains inline CSS and JavaScript and needs no build step:
+
+- a card with a heading, a short description and a "buy" button (`Sepete Ekle ve Satın Al`);
+- when pressed, the button is disabled to prevent repeated clicks, and two progress messages ("1/3: order received, asking the Inventory Service" and "2/3: stock reserved, connecting to the Payment Service") are shown, each after a fixed 1.5-second delay;
+- after the second delay, the page calls `fetch('/siparis-ver/1')` and reads the JSON result. The first two progress messages are timed animations for demonstration purposes; they do not reflect the actual progress of the backend calls;
+- a result containing `HARIKA` is shown with a green background; every other result is shown with a red background and the `detay` text;
+- the button is re-enabled with the label "Tekrar Satın Al" (buy again).
+
+The product ID is hard-coded to `1`. The page text is in Turkish.
+
+## Development Team and Personal Contributions
+
+This was a **collaborative academic project developed by a team of three Computer Engineering students** at Konya Food and Agriculture University. The repository is hosted under the personal GitHub account of **Zeki Zafer Aydinli**, a member of the development team and the repository owner. Hosting the project under one account does not make it an individual work: the architecture, the services, the chaos and security tooling and the project documents are the result of the team's joint effort.
+
+### Collaborative achievements
+
+The following were delivered by the team as a whole:
+
+- the decomposition of the order workflow into three independent Flask services and their orchestration with Docker Compose;
+- the synchronous HTTP/JSON communication between the services and the user-facing error handling;
+- the chaos-engineering fault injector and the static security scanner;
+- the embedded web interface;
+- the project paper, the installation guide and the classroom presentation.
+
+### Verified individual contributions
+
+What the available material establishes about the repository owner is limited to the following:
+
+- Zeki Zafer Aydinli is listed as one of the three team members on the title slide of the classroom presentation.
+- The Git history contains a single commit, "Add files via upload" (19 May 2026), which published the complete project from his account. It records who published the project, not who wrote which part, and it contains no per-author history.
+- The metadata of the three Word-exported documents (`project-paper.pdf`, `Installation.pdf`, `Classroom Presentation.pdf`) lists "zeki aydinli" as the author.
+
+Neither the source code, the documents nor the presentation assign individual tasks, such as a specific service or tool, to any team member. Individual responsibilities beyond the points above therefore cannot be verified, and this README does not attribute specific components to any person.
+
+## Chaos Engineering and failure simulation
 
 `chaos.py` is a long-running script that triggers the payment failure mode at random. Details are in [Chaos Engineering](#chaos-engineering).
 
